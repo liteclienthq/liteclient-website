@@ -146,24 +146,6 @@
             document.documentElement.style.colorScheme = theme;
         })();
     </script>
-
-    <script>
-        // Wait for Tailwind to load, then set config
-        window.addEventListener('load', () => {
-            if (window.tailwind) {
-                tailwind.config = {
-                    theme: {
-                        fontFamily: {
-                            'sans': ['Outfit', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif']
-                        }
-                    },
-                    daisyui: {
-                        themes: ["light", "dark"]
-                    }
-                }
-            }
-        });
-    </script>
 </head>
 
 <body>
@@ -274,7 +256,10 @@
         <section class="hero min-h-[70vh] bg-base-100">
             <div class="hero-content w-full max-w-6xl px-4 py-12 sm:py-16 flex-col lg:flex-row gap-10 lg:gap-12">
                 <div class="flex flex-col justify-center flex-1 text-center lg:text-left">
-                    <div id="latest-version-badge" class="badge badge-lg mb-4 w-fit self-center lg:self-start">Now shipping v0.19.7</div>
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2 mb-4">
+                        <a id="latest-version-badge" href="https://github.com/liteclienthq/liteclient/releases/latest" target="_blank" rel="noopener noreferrer" class="badge badge-lg hover:badge-neutral transition-colors">Now shipping v0.19.7 ↗</a>
+                        <a id="live-stats-badge" href="https://open-vsx.org/extension/liteclienthq/liteclient" target="_blank" rel="noopener noreferrer" class="badge badge-lg badge-outline">20K+ Open VSX downloads · 5.0★</a>
+                    </div>
                     <h1 class="text-4xl md:text-5xl lg:text-6xl font-black mb-6 leading-tight">Fast REST API Client
                         <span class="text-error">for VS Code.</span>
                     </h1>

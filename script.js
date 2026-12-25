@@ -22,7 +22,6 @@ themeControllers.forEach((controller) => {
         });
 
         localStorage.setItem('theme', newTheme);
-        console.log('Theme changed to:', newTheme);
     });
 });
 
@@ -41,14 +40,25 @@ document.addEventListener('DOMContentLoaded', () => {
         document.documentElement.style.touchAction = 'manipulation';
     }
 
-    // Keep version badge synced with the latest published Open VSX release
+    // Keep version & stats badges synced with the latest published Open VSX release
     const versionBadge = document.getElementById('latest-version-badge');
-    if (versionBadge) {
+    const statsBadge = document.getElementById('live-stats-badge');
+    if (versionBadge || statsBadge) {
         fetch('https://open-vsx.org/api/liteclienthq/liteclient')
             .then((res) => (res.ok ? res.json() : null))
             .then((data) => {
-                if (data && typeof data.version === 'string' && /^\d+\.\d+\.\d+/.test(data.version)) {
-                    versionBadge.textContent = `Now shipping v${data.version}`;
+                if (!data) return;
+                if (versionBadge && typeof data.version === 'string' && /^\d+\.\d+\.\d+/.test(data.version)) {
+                    versionBadge.textContent = `Now shipping v${data.version} ↗`;
+                }
+                if (statsBadge && typeof data.downloadCount === 'number') {
+                    const count = data.downloadCount >= 1000
+                        ? `${Math.floor(data.downloadCount / 1000)}K+`
+                        : `${data.downloadCount}`;
+                    const rating = typeof data.averageRating === 'number'
+                        ? ` · ${data.averageRating.toFixed(1)}★`
+                        : '';
+                    statsBadge.textContent = `${count} Open VSX downloads${rating}`;
                 }
             })
             .catch(() => {

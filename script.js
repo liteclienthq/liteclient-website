@@ -40,4 +40,19 @@ document.addEventListener('DOMContentLoaded', () => {
     if ('ontouchstart' in window) {
         document.documentElement.style.touchAction = 'manipulation';
     }
+
+    // Keep version badge synced with the latest published Open VSX release
+    const versionBadge = document.getElementById('latest-version-badge');
+    if (versionBadge) {
+        fetch('https://open-vsx.org/api/liteclienthq/liteclient')
+            .then((res) => (res.ok ? res.json() : null))
+            .then((data) => {
+                if (data && typeof data.version === 'string' && /^\d+\.\d+\.\d+/.test(data.version)) {
+                    versionBadge.textContent = `Now shipping v${data.version}`;
+                }
+            })
+            .catch(() => {
+                // Keep static fallback text if the registry is unreachable
+            });
+    }
 });

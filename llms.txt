@@ -1,0 +1,21 @@
+# LiteClient
+
+> Fast, local-first, MIT open-source REST API client for VS Code, Cursor, Antigravity, Kiro, Devin Desktop (formerly Windsurf), and VSCodium. Unlimited locally, zero telemetry, no accounts.
+
+LiteClient runs natively inside your editor with collections, environments, secret masking, OAuth 2.0 + PKCE, cookie jar, `pm.test` scripting, Postman Collection v2.1 import/export, copy/paste cURL, and a pure-Node CLI + `SKILL.md` + optional zero-dependency MCP stdio adapter (`liteclient-mcp`).
+
+## Links
+
+- [Homepage](https://liteclient.com/)
+- [Documentation](https://docs.liteclient.com/)
+- [GitHub Repository](https://github.com/liteclienthq/liteclient)
+- [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=liteclienthq.liteclient)
+- [Open VSX Registry](https://open-vsx.org/extension/liteclienthq/liteclient)
+- [Latest Release](https://github.com/liteclienthq/liteclient/releases/latest)
+
+## Guides & Comparisons
+
+- [Postman Alternative for VS Code](https://liteclient.com/postman-alternative-vs-code/)
+- [Free, Unlimited Thunder Client Alternative](https://liteclient.com/thunder-client-alternative-unlimited/)
+- [Open VSX API Client (Cursor, Antigravity, Kiro, Devin Desktop, VSCodium)](https://liteclient.com/open-vsx-api-client-cursor-windsurf/)
+- [CLI & AI Agents Documentation](https://docs.liteclient.com/guides/cli-and-agents)

@@ -1,747 +1,456 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="LiteClient" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#fafafa" />
+    <title>LiteClient | VS Code REST API Client, Postman &amp; Thunder Client Alternative</title>
+    <meta
+      name="description"
+      content="LiteClient is a fast, local-first REST API client for VS Code, Cursor, Windsurf, and VSCodium — MIT open source with zero telemetry, no accounts, collections, environments, OAuth 2.0, scripts, and Postman v2.1 import/export."
+    />
+    <meta
+      name="keywords"
+      content="LiteClient, VS Code REST client, VS Code API client, Open VSX API client, Postman alternative, Thunder Client alternative, Cursor API client, Windsurf API client"
+    />
+    <link rel="canonical" href="https://liteclient.com/" />
+    <link rel="icon" type="image/png" href="media/logo.png" />
+    <link rel="apple-touch-icon" href="media/logo.png" />
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="robots" content="index, follow">
-    <meta name="author" content="LiteClient">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#ffffff">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <title>LiteClient | VS Code REST API Client, Postman & Thunder Client Alternative</title>
-    <meta name="description"
-        content="LiteClient is a fast, private REST API client for VS Code and a Postman and Thunder Client alternative with collection runner, scripts, tests, OAuth 2.0, cookies, environments, and Postman import/export.">
-    <meta name="keywords"
-        content="LiteClient, VS Code REST client, VS Code API client, Postman alternative, Thunder Client alternative, API testing, HTTP client, REST client, API scripting, OAuth 2.0, Postman collections">
-    <link rel="canonical" href="https://liteclient.com/">
-
-    <!-- Favicon -->
-    <link rel="icon" type="image/png" href="media/logo.png">
-    <link rel="apple-touch-icon" href="media/logo.png">
-    <link rel="shortcut icon" href="media/logo.png">
-
-    <!-- SEO & Social -->
-    <meta property="og:title" content="LiteClient | VS Code REST API Client, Postman & Thunder Client Alternative">
-    <meta property="og:description"
-        content="Native REST API client for VS Code and a Postman and Thunder Client alternative with collection runner, scripts, tests, collection variables, OAuth 2.0, cookies, and Postman import/export.">
-    <meta property="og:image" content="media/screenshot.png">
-    <meta property="og:locale" content="en_US">
-    <meta property="og:url" content="https://liteclient.com/">
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="LiteClient">
-
-    <!-- Twitter Cards -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="LiteClient | VS Code REST API Client, Postman & Thunder Client Alternative">
-    <meta name="twitter:description"
-        content="Native REST API client for VS Code and a Postman and Thunder Client alternative with collection runner, scripts, tests, environments, collection variables, and Postman import/export.">
-    <meta name="twitter:image" content="media/screenshot.png">
+    <!-- Open Graph -->
+    <meta property="og:title" content="LiteClient | Fast, Local-First REST API Client for VS Code" />
+    <meta
+      property="og:description"
+      content="MIT open-source REST API client for VS Code, Cursor, and Windsurf. Unlimited locally, zero telemetry, no accounts."
+    />
+    <meta property="og:image" content="https://liteclient.com/media/screenshot.png" />
+    <meta property="og:url" content="https://liteclient.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="LiteClient" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="LiteClient | Fast, Local-First REST API Client for VS Code" />
+    <meta
+      name="twitter:description"
+      content="MIT open-source REST API client for VS Code, Cursor, and Windsurf. Unlimited locally, zero telemetry, no accounts."
+    />
+    <meta name="twitter:image" content="https://liteclient.com/media/screenshot.png" />
 
     <!-- Structured Data -->
     <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      "name": "LiteClient",
-      "description": "A fast, private, native REST API client for VS Code and a Postman and Thunder Client alternative with collection runner, scripts, tests, variables, OAuth 2.0, cookies, and Postman import/export.",
-      "url": "https://liteclient.com/",
-      "applicationCategory": "DeveloperApplication",
-      "applicationSubCategory": "API Client",
-      "operatingSystem": "Windows, macOS, Linux",
-      "softwareVersion": "0.19.7",
-      "downloadUrl": "https://marketplace.visualstudio.com/items?itemName=liteclienthq.liteclient",
-      "sameAs": [
-        "https://github.com/liteclienthq/liteclient",
-        "https://docs.liteclient.com/",
-        "https://open-vsx.org/extension/liteclienthq/liteclient"
-      ],
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      "author": {
-        "@type": "Organization",
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
         "name": "LiteClient",
-        "url": "https://github.com/liteclienthq"
-      },
-      "featureList": [
-        "Pre-request and post-response scripts",
-        "Built-in test results panel",
-        "Collection runner with real-time results",
-        "Collection variables",
-        "Environment manager with current values and secrets",
-        "Response body formatting",
-        "OAuth 2.0 & PKCE Support",
-        "Workspace-Scoped Storage",
-        "Variable Autocomplete",
-        "Cookie Management",
-        "File Upload Support",
-        "Postman Import/Export",
-        "Drag-and-Drop Reordering",
-        "Collections & History",
-        "Environment Variables",
-        "Multi-File Requests (.lcreq)"
-      ],
-      "screenshot": "https://liteclient.com/media/screenshot.png"
-    }
+        "description": "A fast, private, native REST API client for VS Code and a Postman and Thunder Client alternative with collection runner, scripts, tests, variables, OAuth 2.0, cookies, and Postman import/export.",
+        "url": "https://liteclient.com/",
+        "applicationCategory": "DeveloperApplication",
+        "applicationSubCategory": "API Client",
+        "operatingSystem": "Windows, macOS, Linux",
+        "softwareVersion": "0.19.7",
+        "downloadUrl": "https://marketplace.visualstudio.com/items?itemName=liteclienthq.liteclient",
+        "sameAs": [
+          "https://github.com/liteclienthq/liteclient",
+          "https://docs.liteclient.com/",
+          "https://open-vsx.org/extension/liteclienthq/liteclient"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "author": {
+          "@type": "Organization",
+          "name": "LiteClient",
+          "url": "https://github.com/liteclienthq"
+        },
+        "featureList": [
+          "Pre-request and post-response scripts",
+          "Built-in test results panel",
+          "Collection runner with live results",
+          "Collection and environment variables with secrets",
+          "OAuth 2.0 and PKCE support",
+          "Per-domain cookie jar",
+          "Postman Collection v2.1 import/export",
+          "Copy and paste cURL",
+          "Large response auto-format protection and Pretty/Raw toggle",
+          "Workspace-scoped .liteclient storage"
+        ],
+        "screenshot": "https://liteclient.com/media/screenshot.png"
+      }
     </script>
     <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Is LiteClient a Postman alternative for VS Code?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. LiteClient is a local-first REST API client for VS Code with collections, environments, scripts, tests, OAuth 2.0, cookies, history, and Postman collection import and export."
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is LiteClient a Postman alternative for VS Code?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. LiteClient is a local-first REST API client for VS Code with collections, environments, scripts, tests, OAuth 2.0, cookies, history, and Postman collection import and export."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is LiteClient a Thunder Client alternative?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. LiteClient offers a native VS Code workflow with unlimited local collections, scripting, test results, cookies, OAuth 2.0, and MIT open-source code."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does LiteClient store API data locally?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Collections, environments, history, and cookies stay on your machine, with optional workspace storage in a .liteclient folder."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can LiteClient import Postman collections?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. LiteClient supports Postman Collection v2.1 import and export, including requests, authentication, variables, and scripts."
+            }
           }
-        },
-        {
-          "@type": "Question",
-          "name": "Is LiteClient a Thunder Client alternative?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. LiteClient offers a native VS Code workflow with local storage, collection runner support, scripting, test results, cookies, OAuth 2.0, and Postman compatibility."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Does LiteClient store API data locally?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. LiteClient is local-first. Collections, environments, history, and cookies stay on your machine, with optional workspace storage in a .liteclient folder."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can LiteClient import Postman collections?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. LiteClient supports Postman Collection v2.1 import and export, including requests, authentication, variables, and scripts."
-          }
-        }
-      ]
-    }
+        ]
+      }
     </script>
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
-
-    <!-- DaisyUI + Tailwind (Official CDN) -->
-    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <script>
-        // Initialize theme before page renders
-        (function () {
-            const saved = localStorage.getItem('theme');
-            const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-            const theme = saved || (dark ? 'dark' : 'light');
-            document.documentElement.setAttribute('data-theme', theme);
-            document.documentElement.style.colorScheme = theme;
-        })();
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme');
+          if (saved === 'dark' || saved === 'light') {
+            document.documentElement.setAttribute('data-theme', saved);
+          }
+        } catch (e) {}
+      })();
     </script>
-</head>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
 
-<body>
-
-    <nav class="sticky top-0 z-40 navbar px-4 py-2 bg-base-100/80 backdrop-blur-md border-b border-base-300">
-        <div class="navbar-start">
-            <a href="/" class="flex items-center gap-3 text-lg sm:text-xl font-bold">
-                <img src="media/logo.png" alt="LiteClient Logo" width="32" height="32" class="rounded-full">
-                <span>LiteClient</span>
-            </a>
+  <body>
+    <header class="navbar">
+      <div class="container nav-inner">
+        <a class="brand" href="/">
+          <img src="media/logo.png" alt="LiteClient logo" width="26" height="26" />
+          <span>LiteClient</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#features">Features</a>
+          <a href="#compare">Compare</a>
+          <a href="#faq">FAQ</a>
+          <a href="https://docs.liteclient.com/" target="_blank" rel="noopener noreferrer">Docs</a>
+          <a href="https://github.com/liteclienthq/liteclient" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </nav>
+        <div class="nav-actions">
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme" title="Toggle light / dark mode">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l1.41-1.41" />
+            </svg>
+          </button>
+          <a class="btn btn-primary btn-sm" href="https://marketplace.visualstudio.com/items?itemName=liteclienthq.liteclient" target="_blank" rel="noopener noreferrer">Install</a>
         </div>
-        <div class="navbar-end hidden md:flex gap-2">
-            <a href="https://docs.liteclient.com/" class="btn btn-sm btn-ghost">
-                Docs
-            </a>
-            <a href="https://github.com/liteclienthq/liteclient/blob/main/CHANGELOG.md" target="_blank"
-                class="btn btn-sm btn-ghost" rel="noopener noreferrer">
-                Changelog
-            </a>
-            <a href="https://github.com/liteclienthq/liteclient/releases" target="_blank" class="btn btn-sm btn-ghost"
-                rel="noopener noreferrer">
-                Releases
-            </a>
-            <a href="https://github.com/liteclienthq/liteclient" target="_blank" class="btn btn-sm btn-ghost gap-2"
-                rel="noopener noreferrer">
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                    aria-hidden="true">
-                    <path
-                        d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
-                    <path d="M9 18c-4.51 2-5-2-7-2" />
-                </svg>
-                <span class="hidden sm:inline">Star</span>
-            </a>
-            <label class="toggle text-base-content">
-                <input type="checkbox" value="dark" class="theme-controller" />
-                <svg aria-label="sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                    <g stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none"
-                        stroke="currentColor">
-                        <circle cx="12" cy="12" r="4"></circle>
-                        <path d="M12 2v2"></path>
-                        <path d="M12 20v2"></path>
-                        <path d="m4.93 4.93 1.41 1.41"></path>
-                        <path d="m17.66 17.66 1.41 1.41"></path>
-                        <path d="M2 12h2"></path>
-                        <path d="M20 12h2"></path>
-                        <path d="m6.34 17.66-1.41 1.41"></path>
-                        <path d="m19.07 4.93-1.41 1.41"></path>
-                    </g>
-                </svg>
-                <svg aria-label="moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                    <g stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none"
-                        stroke="currentColor">
-                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
-                    </g>
-                </svg>
-            </label>
-        </div>
-        <div class="navbar-end md:hidden gap-2">
-            <label class="toggle text-base-content">
-                <input type="checkbox" value="dark" class="theme-controller" />
-                <svg aria-label="sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                    <g stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none"
-                        stroke="currentColor">
-                        <circle cx="12" cy="12" r="4"></circle>
-                        <path d="M12 2v2"></path>
-                        <path d="M12 20v2"></path>
-                        <path d="m4.93 4.93 1.41 1.41"></path>
-                        <path d="m17.66 17.66 1.41 1.41"></path>
-                        <path d="M2 12h2"></path>
-                        <path d="M20 12h2"></path>
-                        <path d="m6.34 17.66-1.41 1.41"></path>
-                        <path d="m19.07 4.93-1.41 1.41"></path>
-                    </g>
-                </svg>
-                <svg aria-label="moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                    <g stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none"
-                        stroke="currentColor">
-                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
-                    </g>
-                </svg>
-            </label>
-            <div class="dropdown dropdown-end">
-                <div tabindex="0" role="button" class="btn btn-sm btn-ghost" aria-label="Open navigation menu">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                        aria-hidden="true">
-                        <line x1="4" x2="20" y1="12" y2="12"></line>
-                        <line x1="4" x2="20" y1="6" y2="6"></line>
-                        <line x1="4" x2="20" y1="18" y2="18"></line>
-                    </svg>
-                </div>
-                <ul tabindex="0"
-                    class="menu menu-sm dropdown-content mt-3 z-[60] w-56 rounded-box border border-base-300 bg-base-100 p-2 shadow-xl">
-                    <li><a href="https://docs.liteclient.com/">Docs</a></li>
-                    <li><a href="https://github.com/liteclienthq/liteclient/blob/main/CHANGELOG.md" target="_blank"
-                            rel="noopener noreferrer">Changelog</a></li>
-                    <li><a href="https://github.com/liteclienthq/liteclient/releases" target="_blank"
-                            rel="noopener noreferrer">Releases</a></li>
-                    <li><a href="https://github.com/liteclienthq/liteclient" target="_blank"
-                            rel="noopener noreferrer">GitHub</a></li>
-                </ul>
-            </div>
-        </div>
-    </nav>
+      </div>
+    </header>
 
     <main>
-        <section class="hero min-h-[70vh] bg-base-100">
-            <div class="hero-content w-full max-w-6xl px-4 py-12 sm:py-16 flex-col lg:flex-row gap-10 lg:gap-12">
-                <div class="flex flex-col justify-center flex-1 text-center lg:text-left">
-                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2 mb-4">
-                        <a id="latest-version-badge" href="https://github.com/liteclienthq/liteclient/releases/latest" target="_blank" rel="noopener noreferrer" class="badge badge-lg hover:badge-neutral transition-colors">Now shipping v0.19.7 ↗</a>
-                        <a id="live-stats-badge" href="https://open-vsx.org/extension/liteclienthq/liteclient" target="_blank" rel="noopener noreferrer" class="badge badge-lg badge-outline">20K+ Open VSX downloads · 5.0★</a>
-                    </div>
-                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-black mb-6 leading-tight">Fast REST API Client
-                        <span class="text-error">for VS Code.</span>
-                    </h1>
-                    <p class="text-lg md:text-xl text-base-content/70 mb-8">A fast, local-first REST client for VS
-                        Code and a focused alternative to Postman and Thunder Client, with collection runner,
-                        scripting, tests, cookies, environments, and Postman compatibility.</p>
+      <section class="hero">
+        <div class="container hero-inner">
+          <div class="pill-row">
+            <a id="latest-version-badge" class="pill pill-accent" href="https://github.com/liteclienthq/liteclient/releases/latest" target="_blank" rel="noopener noreferrer">v0.19.7 ↗</a>
+            <a id="live-stats-badge" class="pill" href="https://open-vsx.org/extension/liteclienthq/liteclient" target="_blank" rel="noopener noreferrer">20K+ Open VSX downloads · 5.0★</a>
+          </div>
 
-                    <div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
-                        <a href="https://marketplace.visualstudio.com/items?itemName=liteclienthq.liteclient"
-                            target="_blank" class="btn btn-error btn-lg w-full sm:w-auto gap-2">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M23.613 11.547l-8.08-6.963c-.336-.29-.806-.29-1.143 0l-8.08 6.963c-.504.435-.504 1.193 0 1.629l8.08 6.963c.336.29.806.29 1.143 0l8.08-6.963c.504-.436.504-1.194 0-1.629M21.296 12.85l-7.362 6.34-7.362-6.34"/>
-                            </svg>
-                            Install in VS Code
-                        </a>
-                        <a href="https://open-vsx.org/extension/liteclienthq/liteclient" target="_blank"
-                            class="btn btn-ghost btn-lg w-full sm:w-auto">
-                            Open VSX
-                        </a>
-                    </div>
+          <h1>Fast, local-first REST API client <span>for VS Code.</span></h1>
+          <p class="hero-sub">
+            Test APIs without leaving your editor. Collections, environments,
+            OAuth 2.0, scripting, and Postman compatibility — MIT open source,
+            zero telemetry, and no forced accounts.
+          </p>
 
-                    <div class="flex flex-wrap justify-center lg:justify-start gap-3 mt-6 text-sm text-base-content/70">
-                        <span class="badge badge-outline badge-error">Native VS Code UX</span>
-                        <span class="badge badge-outline">No accounts</span>
-                        <span class="badge badge-outline">Zero telemetry</span>
-                        <span class="badge badge-outline">Local-first storage</span>
-                    </div>
-                </div>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="https://marketplace.visualstudio.com/items?itemName=liteclienthq.liteclient" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M23.613 11.547l-8.08-6.963c-.336-.29-.806-.29-1.143 0l-8.08 6.963c-.504.435-.504 1.193 0 1.629l8.08 6.963c.336.29.806.29 1.143 0l8.08-6.963c.504-.436.504-1.194 0-1.629M21.296 12.85l-7.362 6.34-7.362-6.34" />
+              </svg>
+              Install on VS Code
+            </a>
+            <a class="btn" href="https://open-vsx.org/extension/liteclienthq/liteclient" target="_blank" rel="noopener noreferrer">
+              Install via Open VSX
+            </a>
+            <a class="btn" href="https://github.com/liteclienthq/liteclient" target="_blank" rel="noopener noreferrer">
+              View on GitHub
+            </a>
+          </div>
 
-                <div class="flex-1 w-full lg:flex justify-center">
-                    <div class="rounded-2xl border border-base-300 shadow-2xl overflow-hidden w-full max-w-2xl bg-base-200">
-                        <img src="media/screenshot.png" alt="LiteClient Interface" class="w-full h-auto" width="800" height="600" loading="eager" decoding="async">
-                    </div>
-                </div>
+          <div class="trust-strip" aria-label="Trust and privacy guarantees">
+            <span class="trust-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+              MIT Open Source
+            </span>
+            <span class="trust-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+              OIDC Trusted Publishing
+            </span>
+            <span class="trust-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+              Zero Telemetry
+            </span>
+            <span class="trust-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+              No Accounts
+            </span>
+          </div>
+
+          <p class="hero-note">
+            Works in VS Code, Cursor, Windsurf &amp; VSCodium. Next up: <code>liteclient-cli</code> &amp; agent skill —
+            <a href="https://github.com/liteclienthq/liteclient/discussions" target="_blank" rel="noopener noreferrer">follow on Discussions ↗</a>
+          </p>
+
+          <div class="hero-shot">
+            <picture>
+              <source srcset="media/screenshot.webp" type="image/webp" />
+              <img src="media/screenshot.png" alt="LiteClient REST API client inside VS Code" width="2880" height="1800" loading="eager" decoding="async" />
+            </picture>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="section">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">Built for Speed</span>
+            <h2>Everything you need. Nothing you don't.</h2>
+            <p>A focused, native workflow for daily API development without the weight of a separate Electron platform.</p>
+          </div>
+
+          <div class="feature-grid">
+            <article class="card">
+              <div class="card-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" /></svg>
+              </div>
+              <h3>Collections &amp; Runner</h3>
+              <p>Organize requests into folders, reorder with drag-and-drop, and run full collections with live pass/fail results.</p>
+            </article>
+
+            <article class="card">
+              <div class="card-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1" /><path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1" /></svg>
+              </div>
+              <h3>Variables &amp; Environments</h3>
+              <p>Layered globals, collection variables, environments, secret masking, and <code>{{var}}</code> autocomplete everywhere.</p>
+            </article>
+
+            <article class="card">
+              <div class="card-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" /></svg>
+              </div>
+              <h3>Scripts &amp; Assertions</h3>
+              <p>Pre-request and post-response scripts with <code>pm.test</code>, <code>pm.expect</code>, <code>pm.sendRequest</code>, and clean timeout/cancel handling.</p>
+            </article>
+
+            <article class="card">
+              <div class="card-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>
+              </div>
+              <h3>OAuth 2.0 &amp; Cookie Jar</h3>
+              <p>First-class OAuth 2.0 with PKCE, Bearer, Basic, and API Key auth, plus automatic per-domain cookie management.</p>
+            </article>
+
+            <article class="card">
+              <div class="card-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" x2="12" y1="15" y2="3" /></svg>
+              </div>
+              <h3>Postman Compatible</h3>
+              <p>Import and export Postman Collection v2.1 JSON — preserving auth, variables, folders, and request scripts.</p>
+            </article>
+
+            <article class="card">
+              <div class="card-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" /></svg>
+              </div>
+              <h3>Local-First &amp; Fast</h3>
+              <p>Store data globally or in your repo's <code>.liteclient/</code> folder. Atomic writes, corruption backups, and zero background sync.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="compare" class="section">
+        <div class="container-narrow">
+          <div class="section-head">
+            <span class="eyebrow">Compare</span>
+            <h2>How LiteClient stacks up</h2>
+            <p>Built for developers who want classic Postman power without forced accounts, request caps, or closed-source binaries.</p>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Feature</th>
+                  <th class="col-hl">LiteClient</th>
+                  <th>Postman</th>
+                  <th>Thunder Client</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Runs inside VS Code &amp; Cursor</td>
+                  <td class="col-hl">Native</td>
+                  <td>Separate app</td>
+                  <td>Native</td>
+                </tr>
+                <tr>
+                  <td>Source license</td>
+                  <td class="col-hl">MIT Open Source</td>
+                  <td>Proprietary</td>
+                  <td>Closed source</td>
+                </tr>
+                <tr>
+                  <td>Account required</td>
+                  <td class="col-hl">No</td>
+                  <td>Yes</td>
+                  <td>Optional / tiered</td>
+                </tr>
+                <tr>
+                  <td>Telemetry</td>
+                  <td class="col-hl">Zero</td>
+                  <td>Yes</td>
+                  <td>Limited</td>
+                </tr>
+                <tr>
+                  <td>Free collection &amp; script limits</td>
+                  <td class="col-hl">Unlimited</td>
+                  <td>Tier-limited</td>
+                  <td>Capped</td>
+                </tr>
+                <tr>
+                  <td>OIDC trusted publishing</td>
+                  <td class="col-hl">Yes</td>
+                  <td>N/A</td>
+                  <td>Binary release</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="compare-links">
+            <a class="pill" href="/postman-alternative-vs-code/">LiteClient vs Postman →</a>
+            <a class="pill" href="/thunder-client-alternative-unlimited/">LiteClient vs Thunder Client →</a>
+            <a class="pill" href="/open-vsx-api-client-cursor-windsurf/">Open VSX Guide (Cursor / Windsurf) →</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" class="section">
+        <div class="container-narrow">
+          <div class="section-head">
+            <span class="eyebrow">FAQ</span>
+            <h2>Common questions</h2>
+          </div>
+
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>Is LiteClient really free with no account?</summary>
+              <div class="faq-body">
+                Yes. LiteClient is MIT open source and completely free locally — no login, no telemetry, no request caps, and no hidden cloud sync.
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>Does it work in Cursor, Windsurf, and VSCodium?</summary>
+              <div class="faq-body">
+                Yes. LiteClient is published directly to the Open VSX Registry via GitHub Actions OIDC trusted publishing. Search for <code>liteclienthq.liteclient</code> in your Extensions panel.
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>Where is my API data stored?</summary>
+              <div class="faq-body">
+                Everything stays on your machine — either in VS Code global storage or scoped to your workspace in a <code>.liteclient/</code> directory. Writes are atomic with automatic corruption backups.
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>Can I migrate my Postman collections?</summary>
+              <div class="faq-body">
+                Yes. LiteClient supports Postman Collection v2.1 import and export, including requests, authentication, variables, and pre/post-response scripts.
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" style="border-top: none; padding-top: 16px;">
+        <div class="container-narrow">
+          <div class="cta-band">
+            <h2>Ready for a faster API client?</h2>
+            <p>Install in seconds inside VS Code, Cursor, Windsurf, or VSCodium. Free, open source, and local-first.</p>
+            <div class="hero-ctas" style="margin-bottom: 0;">
+              <a class="btn btn-primary" href="https://marketplace.visualstudio.com/items?itemName=liteclienthq.liteclient" target="_blank" rel="noopener noreferrer">Install on VS Code</a>
+              <a class="btn" href="https://open-vsx.org/extension/liteclienthq/liteclient" target="_blank" rel="noopener noreferrer">Install via Open VSX</a>
             </div>
-        </section>
-
-        <div class="divider divider-error mx-auto max-w-6xl my-0"></div>
-
-        <!-- Stats Section - Key Metrics -->
-        <section class="py-20 lg:py-28 bg-base-200">
-            <div class="container mx-auto px-4">
-                <h2 class="text-3xl md:text-5xl font-black mb-12 text-center leading-tight">Why Developers Love
-                    LiteClient</h2>
-                <div class="stats stats-vertical lg:stats-horizontal shadow-lg w-full bg-base-100 overflow-hidden">
-                    <div class="stat">
-                        <div class="stat-figure text-error">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"
-                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round">
-                                <path d="m6 9 6-7 7 10H8l5 10-7-13Z" />
-                            </svg>
-                        </div>
-                        <div class="stat-title">Response Time</div>
-                        <div class="stat-value text-error">200ms</div>
-                        <div class="stat-desc">First load on most systems</div>
-                    </div>
-                    <div class="stat">
-                        <div class="stat-figure text-error">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"
-                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round">
-                                <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z" />
-                            </svg>
-                        </div>
-                        <div class="stat-title">Bundle Size</div>
-                        <div class="stat-value text-error">&lt;2MB</div>
-                        <div class="stat-desc">Zero external dependencies</div>
-                    </div>
-                    <div class="stat">
-                        <div class="stat-figure text-error">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"
-                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round">
-                                <path
-                                    d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1-1Z" />
-                            </svg>
-                        </div>
-                        <div class="stat-title">Privacy Score</div>
-                        <div class="stat-value text-error">100%</div>
-                        <div class="stat-desc">No tracking • No telemetry</div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <div class="divider divider-error mx-auto max-w-6xl my-0"></div>
-
-        <section class="py-20 lg:py-24 bg-base-100">
-            <div class="container mx-auto px-4">
-                <div class="max-w-5xl mx-auto text-center mb-12">
-                    <h2 class="text-3xl md:text-5xl font-black leading-tight">A better Postman and Thunder Client
-                        alternative for VS Code</h2>
-                    <p class="text-base md:text-lg text-base-content/70 mt-4">LiteClient keeps API testing inside your
-                        editor, removes account friction, and gives you the features serious API workflows actually
-                        need.</p>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
-                    <div class="card bg-base-100 border-2 border-base-300">
-                        <div class="card-body">
-                            <h3 class="card-title text-xl">Built for VS Code</h3>
-                            <p class="text-base-content/70">Native panels, trees, themes, tabs, and shortcuts make
-                                LiteClient feel like part of your editor instead of a separate app squeezed inside it.
-                            </p>
-                        </div>
-                    </div>
-                    <div class="card bg-base-100 border-2 border-base-300">
-                        <div class="card-body">
-                            <h3 class="card-title text-xl">Local-first by default</h3>
-                            <p class="text-base-content/70">No accounts, no telemetry, no forced sync. Keep collections,
-                                environments, cookies, and history on your machine or in workspace storage.</p>
-                        </div>
-                    </div>
-                    <div class="card bg-base-100 border-2 border-base-300">
-                        <div class="card-body">
-                            <h3 class="card-title text-xl">Ready for real workflows</h3>
-                            <p class="text-base-content/70">Use collection runner, scripts, test assertions, OAuth 2.0,
-                                collection variables, and Postman import/export without leaving VS Code.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <div class="divider divider-error mx-auto max-w-6xl my-0"></div>
-
-        <!-- Getting Started Steps Section -->
-        <section class="py-20 lg:py-28 bg-base-100">
-            <div class="container mx-auto px-4">
-                <h2 class="text-3xl md:text-5xl font-black mb-12 text-center leading-tight">Get Started in 3 Steps</h2>
-                <div class="flex justify-center">
-                    <ul class="steps steps-vertical lg:steps-horizontal w-full max-w-4xl">
-                        <li class="step step-error" data-content="1">
-                            <div class="step-content">
-                                <h3 class="font-bold text-lg">Install Extension</h3>
-                                <p class="text-sm text-base-content/70">Add LiteClient from VS Code Marketplace in
-                                    seconds</p>
-                            </div>
-                        </li>
-                        <li class="step step-error" data-content="2">
-                            <div class="step-content">
-                                <h3 class="font-bold text-lg">Create Collection</h3>
-                                <p class="text-sm text-base-content/70">Organize your API requests in structured
-                                    collections</p>
-                            </div>
-                        </li>
-                        <li class="step step-error" data-content="3">
-                            <div class="step-content">
-                                <h3 class="font-bold text-lg">Start Testing</h3>
-                                <p class="text-sm text-base-content/70">Send requests and manage your APIs right in your
-                                    editor</p>
-                            </div>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <div class="divider divider-error mx-auto max-w-6xl my-0"></div>
-
-        <section class="py-20 lg:py-24 bg-base-200">
-            <div class="container mx-auto px-4">
-                <div class="max-w-5xl mx-auto">
-                    <div class="text-center mb-12">
-                        <h2 class="text-3xl md:text-5xl font-black leading-tight">Learn LiteClient faster with the docs
-                        </h2>
-                        <p class="text-base md:text-lg text-base-content/70 mt-4">Clear links into installation,
-                            quickstart, OAuth, scripting, migration, and release updates help both users and search
-                            engines understand the product faster.</p>
-                    </div>
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                        <a href="https://docs.liteclient.com/installation"
-                            class="card bg-base-100 border-2 border-base-300 hover:border-error hover:shadow-lg transition-all duration-300">
-                            <div class="card-body">
-                                <h3 class="card-title text-lg">Installation Guide</h3>
-                                <p class="text-sm text-base-content/70">Install LiteClient from the VS Code Marketplace,
-                                    Open VSX, or VSIX.</p>
-                            </div>
-                        </a>
-                        <a href="https://docs.liteclient.com/quickstart"
-                            class="card bg-base-100 border-2 border-base-300 hover:border-error hover:shadow-lg transition-all duration-300">
-                            <div class="card-body">
-                                <h3 class="card-title text-lg">Quickstart</h3>
-                                <p class="text-sm text-base-content/70">Send your first request, set up environments,
-                                    and organize collections.</p>
-                            </div>
-                        </a>
-                        <a href="https://docs.liteclient.com/guides/oauth"
-                            class="card bg-base-100 border-2 border-base-300 hover:border-error hover:shadow-lg transition-all duration-300">
-                            <div class="card-body">
-                                <h3 class="card-title text-lg">OAuth 2.0 Guide</h3>
-                                <p class="text-sm text-base-content/70">Configure Auth Code, PKCE, and Client
-                                    Credentials flows inside LiteClient.</p>
-                            </div>
-                        </a>
-                        <a href="https://docs.liteclient.com/reference/scripting-api"
-                            class="card bg-base-100 border-2 border-base-300 hover:border-error hover:shadow-lg transition-all duration-300">
-                            <div class="card-body">
-                                <h3 class="card-title text-lg">Scripting API</h3>
-                                <p class="text-sm text-base-content/70">Use the Postman-compatible `pm` API for
-                                    pre-request and post-response automation.</p>
-                            </div>
-                        </a>
-                        <a href="https://docs.liteclient.com/guides/postman-migration"
-                            class="card bg-base-100 border-2 border-base-300 hover:border-error hover:shadow-lg transition-all duration-300">
-                            <div class="card-body">
-                                <h3 class="card-title text-lg">Postman Migration</h3>
-                                <p class="text-sm text-base-content/70">Move existing Postman collections, auth,
-                                    variables, and scripts into LiteClient.</p>
-                            </div>
-                        </a>
-                        <a href="https://docs.liteclient.com/community/changelog"
-                            class="card bg-base-100 border-2 border-base-300 hover:border-error hover:shadow-lg transition-all duration-300">
-                            <div class="card-body">
-                                <h3 class="card-title text-lg">Changelog</h3>
-                                <p class="text-sm text-base-content/70">Track new releases, shipped features, and
-                                    product improvements over time.</p>
-                            </div>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <div class="divider divider-error mx-auto max-w-6xl my-0"></div>
-
-        <section class="py-20 lg:py-28 bg-base-100">
-            <div class="container mx-auto px-4">
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    <div
-                        class="card bg-base-100 border-2 border-base-300 hover:border-error hover:shadow-lg transition-all duration-300">
-                        <div class="card-body">
-                            <div class="text-4xl mb-4 text-error">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"
-                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                    stroke-linejoin="round">
-                                    <path d="m6 9 6-7 7 10H8l5 10-7-13Z" />
-                                </svg>
-                            </div>
-                            <h3 class="card-title text-2xl">
-                                <div class="tooltip" data-tip="Optimized for minimal overhead">Blazing Fast</div>
-                            </h3>
-                            <p class="text-base-content/70">Native implementation with zero startup time. It restores
-                                your workspace instantly without the bloat.</p>
-                        </div>
-                    </div>
-                    <div
-                        class="card bg-base-100 border-2 border-base-300 hover:border-error hover:shadow-lg transition-all duration-300">
-                        <div class="card-body">
-                            <div class="text-4xl mb-4 text-error">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"
-                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                    stroke-linejoin="round">
-                                    <path
-                                        d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1-1Z" />
-                                </svg>
-                            </div>
-                            <h3 class="card-title text-2xl">
-                                <div class="tooltip" data-tip="Your data never leaves your machine">Total Privacy</div>
-                            </h3>
-                            <p class="text-base-content/70">No cloud accounts, no forced syncing, and absolutely zero
-                                telemetry. Your data stays on your machine.</p>
-                        </div>
-                    </div>
-                    <div
-                        class="card bg-base-100 border-2 border-base-300 hover:border-error hover:shadow-lg transition-all duration-300">
-                        <div class="card-body">
-                            <div class="text-4xl mb-4 text-error">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"
-                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                    stroke-linejoin="round">
-                                    <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" />
-                                    <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" />
-                                    <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />
-                                    <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
-                                    <path
-                                        d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.688-1.688h1.906c3.085 0 5.626-2.541 5.626-5.625 0-4.875-4.5-8.75-10-8.75Z" />
-                                </svg>
-                            </div>
-                            <h3 class="card-title text-2xl">
-                                <div class="tooltip" data-tip="Works seamlessly with your IDE">Pure Native</div>
-                            </h3>
-                            <p class="text-base-content/70">Integrates seamlessly into your IDE using native components,
-                                trees, and themes for zero friction.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <div class="divider divider-error mx-auto max-w-6xl my-0"></div>
-
-        <section class="py-20 lg:py-28 bg-base-100">
-            <div class="container mx-auto px-4 text-center">
-                <h2 class="text-3xl md:text-5xl font-black mb-12 leading-tight">Everything you need, <span
-                        class="text-base-content/60">nothing you don't.</span></h2>
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
-                    <div
-                        class="card bg-base-100 border-2 border-base-300 hover:border-error hover:shadow-lg transition-all duration-300">
-                        <div class="card-body items-center text-center gap-4">
-                            <h3 class="card-title text-lg">Collection Runner</h3>
-                            <p class="text-sm text-base-content/70">Run collections and folders with real-time
-                                progress, results, and per-request drill-downs</p>
-                        </div>
-                    </div>
-                    <div
-                        class="card bg-base-100 border-2 border-base-300 hover:border-error hover:shadow-lg transition-all duration-300">
-                        <div class="card-body items-center text-center gap-4">
-                            <h3 class="card-title text-lg">Scripts & Tests</h3>
-                            <p class="text-sm text-base-content/70">Run pre-request and post-response scripts with a
-                                Postman-style `pm` API and built-in test reporting</p>
-                        </div>
-                    </div>
-                    <div
-                        class="card bg-base-100 border-2 border-base-300 hover:border-error hover:shadow-lg transition-all duration-300">
-                        <div class="card-body items-center text-center gap-4">
-                            <h3 class="card-title text-lg">Environment Manager</h3>
-                            <p class="text-sm text-base-content/70">Manage initial values, current values, secrets,
-                                and enabled state in a dedicated table UI</p>
-                        </div>
-                    </div>
-                    <div
-                        class="card bg-base-100 border-2 border-base-300 hover:border-error hover:shadow-lg transition-all duration-300">
-                        <div class="card-body items-center text-center gap-4">
-                            <h3 class="card-title text-lg">Collection Variables</h3>
-                            <p class="text-sm text-base-content/70">Use collection-scoped variables with autocomplete,
-                                request metadata visibility, and Postman round-tripping
-                            </p>
-                        </div>
-                    </div>
-                    <div
-                        class="card bg-base-100 border-2 border-base-300 hover:border-error hover:shadow-lg transition-all duration-300">
-                        <div class="card-body items-center text-center gap-4">
-                            <h3 class="card-title text-lg">Response Formatting</h3>
-                            <p class="text-sm text-base-content/70">Pretty-print JSON, HTML, and XML responses
-                                automatically, with a manual format action when you want it</p>
-                        </div>
-                    </div>
-                    <div
-                        class="card bg-base-100 border-2 border-base-300 hover:border-error hover:shadow-lg transition-all duration-300">
-                        <div class="card-body items-center text-center gap-4">
-                            <h3 class="card-title text-lg">OAuth 2.0 & PKCE</h3>
-                            <p class="text-sm text-base-content/70">Support for Auth Code, PKCE, and Client
-                                Credentials with token caching and refresh
-                            </p>
-                        </div>
-                    </div>
-                    <div
-                        class="card bg-base-100 border-2 border-base-300 hover:border-error hover:shadow-lg transition-all duration-300">
-                        <div class="card-body items-center text-center gap-4">
-                            <h3 class="card-title text-lg">Workspace Storage</h3>
-                            <p class="text-sm text-base-content/70">Store collections, environments, and history in
-                                `.liteclient/` for Git-friendly team workflows</p>
-                        </div>
-                    </div>
-                    <div
-                        class="card bg-base-100 border-2 border-base-300 hover:border-error hover:shadow-lg transition-all duration-300">
-                        <div class="card-body items-center text-center gap-4">
-                            <h3 class="card-title text-lg">Variable Autocomplete</h3>
-                            <p class="text-sm text-base-content/70">Trigger suggestions with `{{` in URLs, headers,
-                                params, and request bodies</p>
-                        </div>
-                    </div>
-                    <div
-                        class="card bg-base-100 border-2 border-base-300 hover:border-error hover:shadow-lg transition-all duration-300">
-                        <div class="card-body items-center text-center gap-4">
-                            <h3 class="card-title text-lg">Cookies & Run History</h3>
-                            <p class="text-sm text-base-content/70">Persist per-domain cookies and keep an immutable
-                                execution ledger for replay, debugging, and runner output</p>
-                        </div>
-                    </div>
-                    <div
-                        class="card bg-base-100 border-2 border-base-300 hover:border-error hover:shadow-lg transition-all duration-300">
-                        <div class="card-body items-center text-center gap-4">
-                            <h3 class="card-title text-lg">Postman Import/Export</h3>
-                            <p class="text-sm text-base-content/70">Bring over requests, auth, variables, and scripts
-                                without rebuilding collections by hand</p>
-                        </div>
-                    </div>
-                    <div
-                        class="card bg-base-100 border-2 border-base-300 hover:border-error hover:shadow-lg transition-all duration-300">
-                        <div class="card-body items-center text-center gap-4">
-                            <h3 class="card-title text-lg">Multi-File Requests</h3>
-                            <p class="text-sm text-base-content/70">Create standalone `.lcreq` request files, open
-                                multiple tabs, and work with files directly in your workspace</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <div class="divider divider-error mx-auto max-w-6xl my-0"></div>
-
-        <section class="py-20 lg:py-24 bg-base-100">
-            <div class="container mx-auto px-4">
-                <div class="max-w-4xl mx-auto">
-                    <div class="text-center mb-12">
-                        <h2 class="text-3xl md:text-5xl font-black leading-tight">Frequently asked questions</h2>
-                        <p class="text-base md:text-lg text-base-content/70 mt-4">Clear answers for the product and
-                            comparison questions people search most often.</p>
-                    </div>
-                    <div class="space-y-4">
-                        <div class="collapse collapse-plus bg-base-200 border border-base-300">
-                            <input type="checkbox" name="faq-accordion" />
-                            <div class="collapse-title text-lg font-bold">Is LiteClient a Postman alternative for VS
-                                Code?</div>
-                            <div class="collapse-content text-base-content/70">
-                                LiteClient is a local-first REST API client for VS Code with collections, environments,
-                                scripts, tests, OAuth 2.0, cookies, history, and Postman collection import/export.
-                            </div>
-                        </div>
-                        <div class="collapse collapse-plus bg-base-200 border border-base-300">
-                            <input type="checkbox" name="faq-accordion" />
-                            <div class="collapse-title text-lg font-bold">Is LiteClient also a Thunder Client
-                                alternative?</div>
-                            <div class="collapse-content text-base-content/70">
-                                Yes. LiteClient is built for developers who want a native VS Code workflow with stronger
-                                testing, scripting, collection runner support, and local-first storage.
-                            </div>
-                        </div>
-                        <div class="collapse collapse-plus bg-base-200 border border-base-300">
-                            <input type="checkbox" name="faq-accordion" />
-                            <div class="collapse-title text-lg font-bold">Does LiteClient store API data locally?</div>
-                            <div class="collapse-content text-base-content/70">
-                                Yes. LiteClient keeps your collections, environments, cookies, and history on your
-                                machine, with optional workspace storage in a `.liteclient/` folder.
-                            </div>
-                        </div>
-                        <div class="collapse collapse-plus bg-base-200 border border-base-300">
-                            <input type="checkbox" name="faq-accordion" />
-                            <div class="collapse-title text-lg font-bold">Can LiteClient import Postman collections and
-                                scripts?</div>
-                            <div class="collapse-content text-base-content/70">
-                                Yes. LiteClient supports Postman Collection v2.1 import/export, including requests,
-                                authentication, variables, and request-level scripts.
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-
-        <footer class="footer footer-vertical lg:footer-horizontal bg-base-200 text-base-content p-6 sm:p-8 gap-8">
-            <aside class="flex flex-col gap-2 flex-1 text-center lg:text-left">
-                <div class="flex items-center gap-2">
-                    <img src="media/logo.png" alt="LiteClient Logo" width="32" height="32" class="rounded-full">
-                    <h3 class="font-black text-base">LiteClient</h3>
-                </div>
-                <p class="text-sm text-base-content/70">Fast • Private • Native</p>
-                <p class="text-xs text-base-content/60">The fastest REST API client for modern code editors.</p>
-            </aside>
-            <nav class="text-center lg:text-left">
-                <h6 class="footer-title">Quick Links</h6>
-                <a href="https://docs.liteclient.com/" class="link link-hover text-sm">Documentation</a>
-                <a href="https://github.com/liteclienthq/liteclient" target="_blank"
-                    class="link link-hover text-sm">GitHub Repository</a>
-                <a href="https://github.com/liteclienthq/liteclient/releases" target="_blank"
-                    class="link link-hover text-sm">Release Notes</a>
-                <a href="https://github.com/liteclienthq/liteclient/issues" target="_blank"
-                    class="link link-hover text-sm">Support & Issues</a>
-                <a href="https://github.com/liteclienthq/liteclient/blob/main/CHANGELOG.md" target="_blank"
-                    class="link link-hover text-sm">Changelog</a>
-            </nav>
-            <nav class="text-center lg:text-left">
-                <h6 class="footer-title">Resources</h6>
-                <a href="https://marketplace.visualstudio.com/items?itemName=liteclienthq.liteclient" target="_blank"
-                    class="link link-hover text-sm">VS Code Marketplace</a>
-                <a href="https://open-vsx.org/extension/liteclienthq/liteclient" target="_blank"
-                    class="link link-hover text-sm">Open VSX Registry</a>
-                <a href="https://github.com/liteclienthq" target="_blank" class="link link-hover text-sm">GitHub
-                    Organization</a>
-            </nav>
-            <aside class="text-center lg:text-right">
-                <p class="text-sm text-base-content/70 font-semibold">Built with care</p>
-                <p class="text-xs text-base-content/60">© 2026 LiteClient</p>
-                <p class="text-xs text-base-content/60 mt-1">No accounts • No bloat • Zero telemetry</p>
-            </aside>
-        </footer>
+          </div>
+        </div>
+      </section>
     </main>
 
-    <script src="script.js?v=202601202000"></script>
-</body>
+    <footer>
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand" href="/">
+              <img src="media/logo.png" alt="LiteClient logo" width="24" height="24" />
+              <span>LiteClient</span>
+            </a>
+            <p>Fast, local-first REST API client for modern code editors. No accounts, no bloat, zero telemetry.</p>
+          </div>
 
+          <div class="footer-col">
+            <h3>Product</h3>
+            <ul>
+              <li><a href="https://docs.liteclient.com/" target="_blank" rel="noopener noreferrer">Documentation</a></li>
+              <li><a href="https://github.com/liteclienthq/liteclient/releases" target="_blank" rel="noopener noreferrer">Release Notes</a></li>
+              <li><a href="https://github.com/liteclienthq/liteclient/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Changelog</a></li>
+              <li><a href="https://github.com/liteclienthq/liteclient/discussions" target="_blank" rel="noopener noreferrer">Discussions</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3>Compare</h3>
+            <ul>
+              <li><a href="/postman-alternative-vs-code/">Postman Alternative</a></li>
+              <li><a href="/thunder-client-alternative-unlimited/">Thunder Client Alternative</a></li>
+              <li><a href="/open-vsx-api-client-cursor-windsurf/">Cursor &amp; Windsurf Client</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3>Resources</h3>
+            <ul>
+              <li><a href="https://marketplace.visualstudio.com/items?itemName=liteclienthq.liteclient" target="_blank" rel="noopener noreferrer">VS Code Marketplace</a></li>
+              <li><a href="https://open-vsx.org/extension/liteclienthq/liteclient" target="_blank" rel="noopener noreferrer">Open VSX Registry</a></li>
+              <li><a href="https://github.com/liteclienthq/liteclient" target="_blank" rel="noopener noreferrer">GitHub Repository</a></li>
+              <li><a href="https://github.com/liteclienthq/liteclient/issues" target="_blank" rel="noopener noreferrer">Support &amp; Issues</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© 2026 LiteClient · MIT Open Source</span>
+          <span>Built with OIDC Trusted Publishing</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
 </html>

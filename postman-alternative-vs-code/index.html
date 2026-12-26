@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lightweight Postman Alternative for VS Code — LiteClient</title>
+    <meta
+      name="description"
+      content="Looking for a fast, local-first Postman alternative inside VS Code? LiteClient is MIT open source with zero telemetry, no forced cloud accounts, collections, environments, OAuth2, and Postman v2.1 import/export."
+    />
+    <link rel="canonical" href="https://liteclient.com/postman-alternative-vs-code/" />
+    <meta property="og:title" content="Lightweight Postman Alternative for VS Code — LiteClient" />
+    <meta property="og:description" content="Skip Postman's RAM bloat and forced logins. Test REST APIs natively in VS Code with LiteClient — free, MIT, zero telemetry." />
+    <meta property="og:image" content="https://liteclient.com/media/screenshot.png" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://liteclient.com/postman-alternative-vs-code/" />
+    <meta property="og:site_name" content="LiteClient" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Lightweight Postman Alternative for VS Code — LiteClient" />
+    <meta name="twitter:description" content="Skip Postman's RAM bloat and forced logins. Test REST APIs natively in VS Code — free, MIT, zero telemetry." />
+    <meta name="twitter:image" content="https://liteclient.com/media/screenshot.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "LiteClient", "item": "https://liteclient.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Postman Alternative", "item": "https://liteclient.com/postman-alternative-vs-code/" }
+        ]
+      }
+    </script>
+    <link rel="icon" type="image/png" href="../media/logo.png" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme');
+          if (saved === 'dark' || saved === 'light') {
+            document.documentElement.setAttribute('data-theme', saved);
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+
+  <body>
+    <header class="navbar">
+      <div class="container nav-inner">
+        <a class="brand" href="/">
+          <img src="../media/logo.png" alt="LiteClient logo" width="26" height="26" />
+          <span>LiteClient</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="/#features">Features</a>
+          <a href="/#compare">Compare</a>
+          <a href="/#faq">FAQ</a>
+          <a href="https://docs.liteclient.com/" target="_blank" rel="noopener noreferrer">Docs</a>
+          <a href="https://github.com/liteclienthq/liteclient" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </nav>
+        <div class="nav-actions">
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme" title="Toggle light / dark mode">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l1.41-1.41" />
+            </svg>
+          </button>
+          <a class="btn btn-primary btn-sm" href="https://marketplace.visualstudio.com/items?itemName=liteclienthq.liteclient" target="_blank" rel="noopener noreferrer">Install</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="container-narrow">
+        <div class="article-hero">
+          <span class="eyebrow">Comparison</span>
+          <h1>A fast, local-first Postman alternative inside VS Code.</h1>
+          <p>
+            Skip the heavy Electron dashboard and forced cloud logins.
+            <strong>LiteClient</strong> lives natively inside VS Code, Cursor,
+            Windsurf, and VSCodium — free, MIT open source, and zero telemetry.
+          </p>
+          <div class="hero-ctas" style="justify-content: flex-start; margin-bottom: 0;">
+            <a class="btn btn-primary" href="https://marketplace.visualstudio.com/items?itemName=liteclienthq.liteclient" target="_blank" rel="noopener noreferrer">Install on VS Code</a>
+            <a class="btn" href="https://open-vsx.org/extension/liteclienthq/liteclient" target="_blank" rel="noopener noreferrer">Install via Open VSX</a>
+          </div>
+        </div>
+
+        <div class="article-body">
+          <picture>
+            <source srcset="../media/screenshot.webp" type="image/webp" />
+            <img class="article-shot" src="../media/screenshot.png" alt="LiteClient REST API client inside VS Code" width="2880" height="1800" />
+          </picture>
+
+          <h2>LiteClient vs. Postman</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Capability</th>
+                  <th class="col-hl">LiteClient</th>
+                  <th>Postman</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Runs inside VS Code / Cursor</td><td class="col-hl">Yes (native extension)</td><td>Separate desktop app</td></tr>
+                <tr><td>Account required</td><td class="col-hl">No</td><td>Yes (cloud workspace)</td></tr>
+                <tr><td>Telemetry</td><td class="col-hl">Zero</td><td>Yes</td></tr>
+                <tr><td>Source license</td><td class="col-hl">MIT open source</td><td>Proprietary</td></tr>
+                <tr><td>Collections, envs &amp; scripts</td><td class="col-hl">Unlimited, local-first</td><td>Tier-limited on free plan</td></tr>
+                <tr><td>Postman v2.1 import/export</td><td class="col-hl">Yes (incl. scripts &amp; vars)</td><td>Native</td></tr>
+                <tr><td>Copy / paste cURL</td><td class="col-hl">Yes (URL bar)</td><td>Yes</td></tr>
+                <tr><td>Price for individuals</td><td class="col-hl">Free (MIT)</td><td>Free single-user / $19+ team</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>Who should switch (and who shouldn't)</h2>
+          <ul>
+            <li><strong>Great fit:</strong> Backend &amp; full-stack developers who live in VS Code, Cursor, or Windsurf, privacy-sensitive teams, and anyone tired of cloud logins for local API testing.</li>
+            <li><strong>Stick with Postman if:</strong> Your org relies heavily on hosted mock servers, cloud-managed team monitors, or browser-based non-developer collaboration.</li>
+          </ul>
+
+          <div class="callout">
+            <strong>Migrating in 30 seconds:</strong> Export your collection from
+            Postman as <strong>Collection v2.1 JSON</strong>, install LiteClient,
+            and import it directly — requests, auth, variables, and pre/post
+            scripts carry over locally with zero account setup.
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand" href="/">
+              <img src="../media/logo.png" alt="LiteClient logo" width="24" height="24" />
+              <span>LiteClient</span>
+            </a>
+            <p>Fast, local-first REST API client for modern code editors. No accounts, no bloat, zero telemetry.</p>
+          </div>
+          <div class="footer-col">
+            <h3>Product</h3>
+            <ul>
+              <li><a href="https://docs.liteclient.com/" target="_blank" rel="noopener noreferrer">Documentation</a></li>
+              <li><a href="https://github.com/liteclienthq/liteclient/releases" target="_blank" rel="noopener noreferrer">Release Notes</a></li>
+              <li><a href="https://github.com/liteclienthq/liteclient/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Changelog</a></li>
+              <li><a href="https://github.com/liteclienthq/liteclient/discussions" target="_blank" rel="noopener noreferrer">Discussions</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3>Compare</h3>
+            <ul>
+              <li><a href="/postman-alternative-vs-code/">Postman Alternative</a></li>
+              <li><a href="/thunder-client-alternative-unlimited/">Thunder Client Alternative</a></li>
+              <li><a href="/open-vsx-api-client-cursor-windsurf/">Cursor &amp; Windsurf Client</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3>Resources</h3>
+            <ul>
+              <li><a href="https://marketplace.visualstudio.com/items?itemName=liteclienthq.liteclient" target="_blank" rel="noopener noreferrer">VS Code Marketplace</a></li>
+              <li><a href="https://open-vsx.org/extension/liteclienthq/liteclient" target="_blank" rel="noopener noreferrer">Open VSX Registry</a></li>
+              <li><a href="https://github.com/liteclienthq/liteclient" target="_blank" rel="noopener noreferrer">GitHub Repository</a></li>
+              <li><a href="https://github.com/liteclienthq/liteclient/issues" target="_blank" rel="noopener noreferrer">Support &amp; Issues</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 LiteClient · MIT Open Source</span>
+          <span>Built with OIDC Trusted Publishing</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="../script.js"></script>
+  </body>
+</html>

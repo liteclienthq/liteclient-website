@@ -1,44 +1,19 @@
-const themeControllers = document.querySelectorAll('.theme-controller');
-
-// Restore checkbox state after page loads
+// Theme toggle (works on home + all comparison pages)
 document.addEventListener('DOMContentLoaded', () => {
-    const currentTheme = document.documentElement.getAttribute('data-theme');
-    themeControllers.forEach((controller) => {
-        controller.checked = currentTheme === 'dark';
-    });
-});
-
-// Listen for checkbox changes and update theme
-themeControllers.forEach((controller) => {
-    controller.addEventListener('change', () => {
-        const newTheme = controller.checked ? 'dark' : 'light';
-        document.documentElement.setAttribute('data-theme', newTheme);
-
-        // Force Tailwind to reprocess styles
-        document.documentElement.style.colorScheme = newTheme;
-
-        themeControllers.forEach((toggle) => {
-            toggle.checked = newTheme === 'dark';
+    const toggles = document.querySelectorAll('[data-theme-toggle]');
+    toggles.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const root = document.documentElement;
+            const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            root.setAttribute('data-theme', next);
+            root.style.colorScheme = next;
+            try {
+                localStorage.setItem('theme', next);
+            } catch {
+                // Ignore storage restrictions
+            }
         });
-
-        localStorage.setItem('theme', newTheme);
     });
-});
-
-// Prevent zoom on input focus on mobile
-if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
-    const meta = document.querySelector('meta[name="viewport"]');
-    if (meta) {
-        meta.setAttribute('content', meta.getAttribute('content') + ', user-scalable=yes');
-    }
-}
-
-// Add touch-friendly features
-document.addEventListener('DOMContentLoaded', () => {
-    // Prevent default touch behavior for smooth scrolling
-    if ('ontouchstart' in window) {
-        document.documentElement.style.touchAction = 'manipulation';
-    }
 
     // Keep version & stats badges synced with the latest published Open VSX release
     const versionBadge = document.getElementById('latest-version-badge');
@@ -49,7 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
             .then((data) => {
                 if (!data) return;
                 if (versionBadge && typeof data.version === 'string' && /^\d+\.\d+\.\d+/.test(data.version)) {
-                    versionBadge.textContent = `Now shipping v${data.version} ↗`;
+                    versionBadge.textContent = `v${data.version} ↗`;
                 }
                 if (statsBadge && typeof data.downloadCount === 'number') {
                     const count = data.downloadCount >= 1000
